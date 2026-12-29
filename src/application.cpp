@@ -867,7 +867,7 @@ void Application::start()
 	mVebusBackup = new VebusBackupServiceRegistrator(mService, mVenusServices, this);
 
 	new SecurityProfiles(mService, mSettings, mVenusServices, this);
-	mService->itemGetOrCreate("SettingsLock")->itemAddChild("Api", new SettingsLockApi(mService));
+	new SettingsLock(mService, this);
 
 	// Handle buzer and relay alarms
 	mAudibleAlarm = mSettings->root()->itemGetOrCreate("Settings/Alarm/Audible");
